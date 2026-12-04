@@ -44,7 +44,65 @@ const acknowledgements = {
   'BATTLEFRONT PLUS\nLEAD DEVELOPER': ['TheSpartanCV'],
 };
 
-List<String> bfpDevs = <String>[];
+//List<String> bfpDevs = <String>[];
+
+// temp fix until the bf+ website is back up
+// the list of the devs was taken from https://github.com/Dyvinia/BFPlusDocs/blob/rework/docs/assets/data/devs.json
+const bfpDevs = <String>[
+  'Acribro',
+  'AdamRaichu',
+  'AlexPo',
+  'AmWhitey',
+  'AScreamingRoomba',
+  'Benjamoose',
+  'BenjaminSpanklin',
+  'BlueNade',
+  'btecmath',
+  'CadeEvs',
+  'Chucky296',
+  'clonecam',
+  'CosmicDreams',
+  'DarthIron',
+  'Deggial Nox',
+  'dragunov',
+  'Dyvinia',
+  'EldeBH',
+  'ESS83',
+  'FegeeWaters',
+  'GameTSF',
+  'Hammie',
+  'Lazerweaver',
+  'Magix',
+  'Mandalo',
+  'Mistyvail',
+  'Mophead',
+  'Nada Yukie',
+  'NanoBuds',
+  'Nuuby',
+  'Owen',
+  'PianoBoy1764',
+  'Priscilla',
+  'RedSun',
+  'Russ',
+  'Satanthenoscoper',
+  'Sean Lack',
+  'SiRME',
+  'Soulbruh',
+  'Squidy',
+  'TheSpartanCV',
+  'Thisguy446',
+  'Ultistinct',
+  'VictorPL',
+  'wannkunstbeikor',
+  'xtampa',
+  'Ywingpilot2',
+  'zatomos',
+  'Aurel',
+  'BattleDash',
+  'Vinh',
+  'Tofudriver',
+  'Sirius',
+];
 
 const specialThanks = [
   'TheSpartanCV',
@@ -98,12 +156,13 @@ class _CreditsState extends State<Credits> {
     final x = Future.value(
       sl.get<KyberGRPCService>().launcherClient.patronList(Empty()),
     );
-    final contributorsFuture = _fetchBfpContributors();
+    //final contributorsFuture = _fetchBfpContributors();
 
     Future.delayed(const Duration(seconds: 1), () async {
       if (!mounted) return;
 
-      final result = await Future.wait([x, contributorsFuture]);
+      //final result = await Future.wait([x, contributorsFuture]);
+      final result = await x;
 
       if (!mounted) return;
 
@@ -116,9 +175,10 @@ class _CreditsState extends State<Credits> {
 
       if (!mounted) return;
 
-      bfpDevs = result.last as List<String>;
+      //bfpDevs = result.last as List<String>;
 
-      setState(() => patrons = result.first as PatronListResponse);
+      //setState(() => patrons = result.first as PatronListResponse);
+      setState(() => patrons = result);
 
       await Future<void>.delayed(const Duration(milliseconds: 500));
 
@@ -147,13 +207,13 @@ class _CreditsState extends State<Credits> {
     super.dispose();
   }
 
-  Future<List<String>> _fetchBfpContributors() async {
-    final resp = await Dio().get<String>(
-      'https://battlefront.plus/lists/devs.json',
-    );
-    final parsed = jsonDecode(resp.data!) as List<dynamic>;
-    return parsed.map((e) => e['name'] as String).toList();
-  }
+  //Future<List<String>> _fetchBfpContributors() async {
+    //final resp = await Dio().get<String>(
+      //'https://battlefront.plus/lists/devs.json',
+    //);
+    //final parsed = jsonDecode(resp.data!) as List<dynamic>;
+    //return parsed.map((e) => e['name'] as String).toList();
+  //}
 
   @override
   Widget build(BuildContext context) {
