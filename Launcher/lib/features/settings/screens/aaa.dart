@@ -98,7 +98,8 @@ class _CreditsState extends State<Credits> {
     final x = Future.value(
       sl.get<KyberGRPCService>().launcherClient.patronList(Empty()),
     );
-    final contributorsFuture = _fetchBfpContributors();
+    //final contributorsFuture = _fetchBfpContributors();
+    final contributorsFuture = _fetchBfpContributors().catchError((_) => <String>[]);
 
     Future.delayed(const Duration(seconds: 1), () async {
       if (!mounted) return;
